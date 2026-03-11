@@ -10,7 +10,7 @@ export RETROS_DIR="${RETROS_DIR:-$ROOT/retros}"
 export MODE="${MODE:-cursor}"
 export UNRETROED_ONLY=1
 
-dbg() { [ -n "$DEBUG" ] && echo "[picker] $*" >&2; }
+dbg() { [ -n "$DEBUG" ] && echo "[picker] $*" >&2 || true; }
 
 dbg "starting, MODE=$MODE"
 cd "$ROOT"
@@ -42,19 +42,21 @@ while IFS=$'\t' read -r id date path title; do
 done <<< "$LIST"
 
 # Try gum choose (charmbracelet) first for arrow-key selection
-# Note: gum needs a TTY; when run from make $(...) it may not have one, so we skip it
-if command -v gum >/dev/null 2>&1 && [ -t 0 ]; then
-  dbg "using gum choose (TTY detected)"
-  SELECTED=$(echo "$LINES" | gum choose --height=20 --cursor="> " 2>/dev/null || true)
-else
-  # Fallback: numbered list, user types number
+if command -v gum >/dev/null 2>&1 && [ -e /dev/tty ]; then
+  dbg "using gum choose (TTY available)"
+  SELECTED=$(echo "$LINES" | gum choose --height=20 --cursor="> " </dev/tty 2>/dev/tty || true)
+elif [ -e /dev/tty ]; then
+  # Fallback: numbered list, user types number via /dev/tty
   dbg "using fallback (numbered list), waiting for input"
   echo "" >&2
   echo "Select conversation (1-$(echo "$LINES" | wc -l | tr -d ' ')):" >&2
   echo "$LINES" | nl -w2 -s'. ' >&2
   echo -n "> " >&2
-  read -r NUM
+  read -r NUM </dev/tty
   SELECTED=$(echo "$LINES" | sed -n "${NUM}p")
+else
+  echo "No TTY available for interactive selection" >&2
+  exit 1
 fi
 
 if [ -z "$SELECTED" ]; then
