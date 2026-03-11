@@ -1,0 +1,13 @@
+{
+  "name": "ai-convo-retro",
+  "version": "1.0.0",
+  "description": "Retrospective generator for AI agentic sessions (Codex, Cursor)",
+  "private": true,
+  "scripts": {
+    "extract": "node bin/extract.js",
+    "list": "node bin/list-convos.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

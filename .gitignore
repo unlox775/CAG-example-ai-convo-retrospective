@@ -1,0 +1,8 @@
+# Split-out staging (do not ship)
+split-out-TODO.md
+
+node_modules/
+tmp/
+.env
+codex-retro-output.txt
+retros/

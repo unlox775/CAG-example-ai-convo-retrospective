@@ -1,0 +1,11 @@
+user:
+Please summarize this debugging session and call out where the intent changed.
+
+assistant:
+Sure. I will read the transcript, capture each request-response exchange, then write a concise retrospective.
+
+user:
+Actually focus on blockers and what got fixed, not every tiny detail.
+
+assistant:
+Understood. I will emphasize pivots, blockers, and outcomes in the summary.
